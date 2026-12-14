@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emma Ostorero — Máster en Dirección Turística | CV & Portfolio</title>
+  <meta name="description" content="Currículum Vitae interactivo de Emma Ostorero. Graduada en Traducción e Interpretación y Máster en Dirección Turística en curso." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display estilo Revolut) & Inter (Cuerpo de texto limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind para igualar los tokens visuales de Revolut -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            revolut: {
+              dark: '#0B0D10',
+              cardDark: '#14171D',
+              borderDark: '#232833',
+              light: '#F7F7F8',
+              blue: '#0075EB',
+              blueHover: '#0062C4',
+              indigo: '#4F46E5',
+              cyan: '#06B6D4'
+            }
+          },
+          boxShadow: {
+            'revolut-card': '0 20px 40px -15px rgba(11, 13, 16, 0.08)',
+            'revolut-float': '0 30px 60px -12px rgba(0, 117, 235, 0.22)',
+            'revolut-glow': '0 0 40px rgba(0, 117, 235, 0.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Estilos personalizados para animaciones de scroll, efecto 3D y modos de impresión -->
+  <style>
+    :root {
+      --bg-dark: #0B0D10;
+      --bg-light: #F7F7F8;
+      --accent-blue: #0075EB;
+      --ease-revolut: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #0B0D10;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* Efecto cristal esmerilado (Glassmorphism) para Navbar y tarjetas flotantes */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(11, 13, 16, 0.06);
+    }
+
+    .glass-dark {
+      background: rgba(20, 23, 29, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Gradiente sutil de malla estilo Revolut */
+    .revolut-mesh {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(0, 117, 235, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 18% 78%, rgba(79, 70, 229, 0.09) 0%, transparent 45%),
+        #FFFFFF;
+    }
+
+    .revolut-dark-mesh {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(0, 117, 235, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(79, 70, 229, 0.14) 0%, transparent 45%),
+        #0B0D10;
+    }
+
+    /* Estilos limpios al imprimir o guardar en PDF */
+    @media print {
+      nav, .no-print, #toast-container {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0B0D10 !important;
+      }
+      section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body class="antialiased selection:bg-revolut-blue selection:text-white">
+  <div id="scroll-progress" role="progressbar" aria-label="Progreso de desplazamiento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <!-- =====================================================================
+       BARRA DE NAVEGACIÓN FIJA (GLASSMORPHISM ESTILO REVOLUT)
+  ====================================================================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Marca / Logo minimalista -->
+        <a href="#inicio" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-full bg-revolut-dark text-white flex items-center justify-center font-display font-extrabold text-sm tracking-tight group-hover:bg-revolut-blue transition-colors">
+            EO
+          </div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-revolut-dark">
+            Emma Ostorero
+          </span>
+        </a>
+
+        <!-- Enlaces de navegación Desktop -->
+        <div class="hidden md:flex items-center gap-1 bg-revolut-light p-1.5 rounded-full border border-black/5">
+          <a href="#perfil" class="px-4 py-1.5 rounded-full text-sm font-medium text-gray-700 hover:text-revolut-dark hover:bg-white transition-all">Perfil</a>
+          <a href="#competencias" class="px-4 py-1.5 rounded-full text-sm font-medium text-gray-700 hover:text-revolut-dark hover:bg-white transition-all">Competencias</a>
+          <a href="#experiencia" class="px-4 py-1.5 rounded-full text-sm font-medium text-gray-700 hover:text-revolut-dark hover:bg-white transition-all">Experiencia</a>
+          <a href="#educacion" class="px-4 py-1.5 rounded-full text-sm font-medium text-gray-700 hover:text-revolut-dark hover:bg-white transition-all">Educación</a>
+        </div>
+
+        <!-- Botones de acción derecha -->
+        <div class="hidden sm:flex items-center gap-3 no-print">
+          <button onclick="window.print()" title="Guardar como PDF o Imprimir" class="btn-pill px-4 py-2.5 text-sm font-semibold text-revolut-dark bg-revolut-light hover:bg-gray-200/80 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span>PDF</span>
+          </button>
+          <a href="#contacto" class="btn-pill px-5 py-2.5 text-sm font-semibold text-white bg-revolut-dark hover:bg-revolut-blue shadow-sm">
+            Contactar
+          </a>
+        </div>
+
+        <!-- Botón menú móvil -->
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-full bg-revolut-light text-revolut-dark hover:bg-gray-200 transition-colors no-print">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-gray-100 px-4 pt-2 pb-6 space-y-2 no-print">
+      <a href="#perfil" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-revolut-dark hover:bg-revolut-light">Perfil</a>
+      <a href="#competencias" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-revolut-dark hover:bg-revolut-light">Competencias & Idiomas</a>
+      <a href="#experiencia" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-revolut-dark hover:bg-revolut-light">Experiencia Profesional</a>
+      <a href="#educacion" class="mobile-link block px-4 py-3 rounded-2xl text-base font-semibold text-revolut-dark hover:bg-revolut-light">Educación & Movilidad</a>
+      <div class="pt-3 flex gap-3">
+        <button onclick="window.print()" class="btn-pill flex-1 py-3 text-sm font-semibold text-revolut-dark bg-revolut-light text-center">Guardar PDF</button>
+        <a href="#contacto" class="mobile-link btn-pill flex-1 py-3 text-sm font-semibold text-white bg-revolut-blue text-center">Contactar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       SECCIÓN 1: HERO (ESTILO REVOLUT CON TITULAR MASIVO Y TARJETAS 3D)
+  ====================================================================== -->
+  <header id="inicio" class="hero-ambient relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-36 revolut-mesh overflow-hidden">
+         <span class="hero-bubble hero-bubble-1" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-2" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-3" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-4" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-5" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-6" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-7" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-8" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-9" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-10" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-11" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-12" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-13" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-14" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-15" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-16" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-17" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-18" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-19" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-20" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-21" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-22" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-23" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-24" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-25" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-26" aria-hidden="true"></span>
+         <span class="hero-bubble hero-bubble-27" aria-hidden="true"></span>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Foto de perfil -->
+        <div class="reveal reveal-delay-1 lg:col-span-5 flex justify-center">
+          <img
+            src="foto-cv.jpg"
+            alt="Foto de Emma Ostorero"
+            width="1386"
+            height="1600"
+            fetchpriority="high"
+            class="w-full max-w-md aspect-[7/8] rounded-[2rem] object-cover shadow-2xl ring-1 ring-white/70"
+          />
+        </div>
+
+        <!-- Nombre y perfil -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="reveal inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-revolut-light border border-black/5 shadow-xs">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-revolut-blue opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-revolut-blue"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-revolut-dark">
+              Máster en Dirección Turística (En curso)
+            </span>
+          </div>
+
+          <h1 class="reveal reveal-delay-1 font-display font-extrabold text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.96] tracking-tight text-revolut-dark uppercase">
+            <span class="name-slide name-slide-left">EMMA</span><br />
+            <span class="name-slide name-slide-right hero-gradient bg-gradient-to-r from-revolut-dark via-revolut-blue to-revolut-indigo bg-clip-text text-transparent">
+              OSTORERO
+            </span>
+          </h1>
+
+          <p id="perfil" class="reveal reveal-delay-2 text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl font-normal">
+            Graduada en <strong class="font-semibold text-revolut-dark">Traducción e Interpretación</strong>, especializada en <strong class="font-semibold text-revolut-dark">Marketing y Comunicación</strong>, y actualmente cursando un máster en Dirección Turística. Cuento con competencias lingüísticas y experiencia en comunicación, análisis digital, atención al cliente y entornos internacionales. Busco desarrollar mis habilidades y adquirir experiencia profesional en el <strong class="font-semibold text-revolut-dark">sector turístico y hotelero</strong>.
+          </p>
+
+          <div class="reveal reveal-delay-3 flex flex-wrap items-center gap-4 pt-2 no-print">
+            <a href="#contacto" class="btn-pill px-8 py-4 text-base font-semibold text-white bg-revolut-dark hover:bg-revolut-blue shadow-lg shadow-black/10 flex items-center gap-2.5">
+              <span>Contactar ahora</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+            <a href="#experiencia" class="btn-pill px-8 py-4 text-base font-semibold text-revolut-dark bg-revolut-light hover:bg-gray-200/80 border border-black/5">
+              Explorar trayectoria
+            </a>
+          </div>
+
+          <div class="reveal reveal-delay-4 pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-500 font-medium">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-revolut-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              Jerez de la Frontera (Cádiz)
+            </span>
+            <span class="hidden sm:inline text-gray-300">•</span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-revolut-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+              5 Idiomas (IT, ES, EN, FR, DE)
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SECCIÓN 2: BENTO GRID DE COMPETENCIAS, IDIOMAS Y DATOS (FONDO CLARO)
+  ====================================================================== -->
+  <section id="competencias" class="animated-lines py-20 sm:py-28 bg-revolut-light">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Cabecera de sección estilo Revolut -->
+      <div class="reveal max-w-3xl mb-14">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-revolut-blue">
+          Perfil & Capacidades
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-revolut-dark mt-2 tracking-tight">
+          Comunicación global con enfoque turístico y digital.
+        </h2>
+        <p class="text-gray-600 text-lg mt-4">
+          Combinación de dominio multilingüe certificado, herramientas de gestión hotelera y análisis de marketing digital.
+        </p>
+      </div>
+
+      <!-- Bento Grid Interactivo -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+        <!-- BENTO CARD 1: IDIOMAS (7 columnas en desktop) -->
+        <div class="reveal motion-card md:col-span-7 bg-white rounded-[2rem] p-7 sm:p-9 shadow-revolut-card border border-black/[0.04] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-revolut-blue">Comunicación Internacional</span>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-revolut-dark mt-1">Idiomas</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-revolut-blue flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Lista de Idiomas con barras animadas -->
+            <div class="space-y-5">
+              <!-- Italiano -->
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-semibold text-revolut-dark flex items-center gap-2">
+                    <span class="text-base">🇮🇹</span> Italiano
+                  </span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-revolut-dark text-white">Nativo</span>
+                </div>
+                <div class="w-full h-2.5 bg-revolut-light rounded-full overflow-hidden">
+                  <div class="lang-bar-fill h-full bg-revolut-dark rounded-full" style="--target-width: 100%;"></div>
+                </div>
+              </div>
+
+              <!-- Español -->
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-semibold text-revolut-dark flex items-center gap-2">
+                    <span class="text-base">🇪🇸</span> Español
+                  </span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-revolut-blue">C1 — DELE (Instituto Cervantes)</span>
+                </div>
+                <div class="w-full h-2.5 bg-revolut-light rounded-full overflow-hidden">
+                  <div class="lang-bar-fill h-full bg-revolut-blue rounded-full" style="--target-width: 92%;"></div>
+                </div>
+              </div>
+
+              <!-- Inglés -->
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-semibold text-revolut-dark flex items-center gap-2">
+                    <span class="text-base">🇬🇧</span> Inglés
+                  </span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-revolut-blue">C1</span>
+                </div>
+                <div class="w-full h-2.5 bg-revolut-light rounded-full overflow-hidden">
+                  <div class="lang-bar-fill h-full bg-revolut-blue rounded-full" style="--target-width: 90%;"></div>
+                </div>
+              </div>
+
+              <!-- Francés -->
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-semibold text-revolut-dark flex items-center gap-2">
+                    <span class="text-base">🇫🇷</span> Francés
+                  </span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-revolut-blue">C1</span>
+                </div>
+                <div class="w-full h-2.5 bg-revolut-light rounded-full overflow-hidden">
+                  <div class="lang-bar-fill h-full bg-revolut-blue rounded-full" style="--target-width: 90%;"></div>
+                </div>
+              </div>
+
+              <!-- Alemán -->
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <span class="font-semibold text-revolut-dark flex items-center gap-2">
+                    <span class="text-base">🇩🇪</span> Alemán
+                  </span>
+                  <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-revolut-indigo">B2 — Goethe Institut</span>
+                </div>
+                <div class="w-full h-2.5 bg-revolut-light rounded-full overflow-hidden">
+                  <div class="lang-bar-fill h-full bg-revolut-indigo rounded-full" style="--target-width: 78%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 2: COMPETENCIAS DIGITALES (5 columnas en desktop, estilo oscuro contraste) -->
+        <div class="reveal motion-card reveal-delay-1 md:col-span-5 bg-revolut-dark text-white rounded-[2rem] p-7 sm:p-9 shadow-revolut-card flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-revolut-blue/25 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Hospitality & Digital</span>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Competencias Digitales</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-white/10 text-cyan-400 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Software de gestión hotelera -->
+              <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10 hover:border-revolut-blue/60 transition-colors">
+                <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Software de Gestión Hotelera</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-revolut-blue text-white">Loventis</span>
+                  <span class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-white/10 text-white">MyAllocator</span>
+                </div>
+              </div>
+
+              <!-- Plataformas OTA -->
+              <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10 hover:border-revolut-blue/60 transition-colors">
+                <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Plataformas OTA</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-[#003580] text-white border border-blue-400/30">Booking.com</span>
+                </div>
+              </div>
+
+              <!-- Oficina y Diseño -->
+              <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10 hover:border-revolut-blue/60 transition-colors">
+                <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Productividad & Diseño</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-white/10 text-white">Paquete Microsoft Office</span>
+                  <span class="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-500/20 to-purple-500/20 text-cyan-300 border border-cyan-400/30">Canva</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 3: HABILIDADES BLANDAS (6 columnas) -->
+        <div class="reveal motion-card md:col-span-6 bg-white rounded-[2rem] p-7 sm:p-9 shadow-revolut-card border border-black/[0.04]">
+          <span class="text-xs font-bold uppercase tracking-wider text-revolut-indigo">Soft Skills</span>
+          <h3 class="font-display font-extrabold text-2xl text-revolut-dark mt-1 mb-5">Habilidades Blandas</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-revolut-light hover:bg-revolut-dark hover:text-white transition-all duration-300 group cursor-default">
+              <div class="w-9 h-9 rounded-full bg-white text-revolut-blue flex items-center justify-center mb-3 shadow-xs group-hover:bg-revolut-blue group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+              </div>
+              <p class="font-display font-bold text-base">Atención al detalle</p>
+              <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-1">Precisión en gestión, reservas y comunicación.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-revolut-light hover:bg-revolut-dark hover:text-white transition-all duration-300 group cursor-default">
+              <div class="w-9 h-9 rounded-full bg-white text-revolut-blue flex items-center justify-center mb-3 shadow-xs group-hover:bg-revolut-blue group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+              </div>
+              <p class="font-display font-bold text-base">Empatía</p>
+              <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-1">Trato cercano y orientación al huésped internacional.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-revolut-light hover:bg-revolut-dark hover:text-white transition-all duration-300 group cursor-default">
+              <div class="w-9 h-9 rounded-full bg-white text-revolut-blue flex items-center justify-center mb-3 shadow-xs group-hover:bg-revolut-blue group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+              </div>
+              <p class="font-display font-bold text-base">Adaptabilidad</p>
+              <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-1">Experiencia multicultural en Italia y España.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-revolut-light hover:bg-revolut-dark hover:text-white transition-all duration-300 group cursor-default">
+              <div class="w-9 h-9 rounded-full bg-white text-revolut-blue flex items-center justify-center mb-3 shadow-xs group-hover:bg-revolut-blue group-hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              </div>
+              <p class="font-display font-bold text-base">Trabajo en equipo</p>
+              <p class="text-xs text-gray-500 group-hover:text-gray-300 mt-1">Coordinación fluida en eventos y operaciones.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENTO CARD 4: DATOS PERSONALES & CONTACTO RÁPIDO (6 columnas) -->
+        <div class="reveal motion-card reveal-delay-1 md:col-span-6 bg-white rounded-[2rem] p-7 sm:p-9 shadow-revolut-card border border-black/[0.04] flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-revolut-blue">Información Personal</span>
+            <h3 class="font-display font-extrabold text-2xl text-revolut-dark mt-1 mb-5">Datos de Contacto</h3>
+
+            <div class="space-y-3.5 text-sm">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-revolut-light">
+                <div class="w-9 h-9 rounded-full bg-white text-revolut-dark flex items-center justify-center shrink-0 shadow-xs">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 font-medium">Dirección actual</p>
+                  <p class="font-semibold text-revolut-dark">Calle Molineros, 2, Jerez de la Frontera (Cádiz)</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-revolut-light">
+                <div class="w-9 h-9 rounded-full bg-white text-revolut-dark flex items-center justify-center shrink-0 shadow-xs">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 font-medium">Lugar y fecha de nacimiento</p>
+                  <p class="font-semibold text-revolut-dark">Rivoli (Turín, Italia), 20/06/2003</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <button onclick="copyText('+39 3347347153', 'Teléfono copiado')" class="flex items-center justify-between p-3.5 rounded-2xl bg-revolut-light hover:bg-blue-50/80 transition-colors text-left group">
+                  <div>
+                    <p class="text-xs text-gray-500 font-medium">Teléfono</p>
+                    <p class="font-semibold text-revolut-dark group-hover:text-revolut-blue">+39 3347347153</p>
+                  </div>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-revolut-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                </button>
+
+                <button onclick="copyText('emmaostorero2@gmail.com', 'Email copiado')" class="flex items-center justify-between p-3.5 rounded-2xl bg-revolut-light hover:bg-blue-50/80 transition-colors text-left group">
+                  <div class="truncate pr-2">
+                    <p class="text-xs text-gray-500 font-medium">Correo electrónico</p>
+                    <p class="font-semibold text-revolut-dark group-hover:text-revolut-blue truncate">emmaostorero2@gmail.com</p>
+                  </div>
+                  <svg class="w-4 h-4 text-gray-400 group-hover:text-revolut-blue shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 3: EXPERIENCIA PROFESIONAL (SECCIÓN OBSIDIANA OSCURA ESTILO REVOLUT)
+  ====================================================================== -->
+  <section id="experiencia" class="animated-lines py-24 sm:py-32 revolut-dark-mesh text-white">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Encabezado y filtros interactivos tipo Revolut Tabs -->
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+        <div class="max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-revolut-blue">
+            Trayectoria & Impacto
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2 tracking-tight">
+            Experiencia Profesional
+          </h2>
+          <p class="text-gray-400 text-lg mt-4">
+            Desde análisis digital y marketing en empresas B Corp hasta interpretación internacional y gestión operativa en turismo.
+          </p>
+        </div>
+
+        <!-- Filtros interactivos estilo píldora -->
+        <div class="flex flex-wrap gap-2 bg-white/[0.05] p-1.5 rounded-full border border-white/10 self-start lg:self-end no-print" role="tablist">
+          <button onclick="filterExperience('all', this)" class="exp-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-revolut-dark transition-all">
+            Todas (4)
+          </button>
+          <button onclick="filterExperience('marketing', this)" class="exp-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-300 hover:text-white transition-all">
+            Marketing & Eventos
+          </button>
+          <button onclick="filterExperience('turismo', this)" class="exp-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-300 hover:text-white transition-all">
+            Turismo & Interpretación
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Tarjetas de Experiencia -->
+      <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- EXPERIENCIA 1 -->
+        <article data-category="marketing" class="exp-card reveal motion-card glass-dark rounded-[2rem] p-7 sm:p-9 hover:border-revolut-blue/50 transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-revolut-blue/20 text-revolut-blue border border-revolut-blue/30">
+                Enero 2026 – Actualidad
+              </span>
+              <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Remoto • B Corp</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white group-hover:text-revolut-blue transition-colors">
+              Influencer Research and Marketing Analyst (Remoto)
+            </h3>
+            <p class="text-sm font-semibold text-cyan-400 mt-1">
+              Studio Tre Società Benefit (B Corp)
+            </p>
+
+            <p class="text-gray-300 text-base leading-relaxed mt-4">
+              Análisis de contenidos digitales, colaboraciones y reputación online de influencers para apoyar la selección de perfiles por parte de la marca.
+            </p>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Análisis Digital</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Reputación Online</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Influencer Marketing</span>
+          </div>
+        </article>
+
+        <!-- EXPERIENCIA 2 -->
+        <article data-category="turismo" class="exp-card reveal motion-card reveal-delay-1 glass-dark rounded-[2rem] p-7 sm:p-9 hover:border-revolut-blue/50 transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+                8 – 15 Marzo 2025
+              </span>
+              <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Turín, Italia</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white group-hover:text-revolut-blue transition-colors">
+              Intérprete de Inglés e Italiano
+            </h3>
+            <p class="text-sm font-semibold text-cyan-400 mt-1">
+              Special Olympics World Winter Games — Turín
+            </p>
+
+            <p class="text-gray-300 text-base leading-relaxed mt-4">
+              Apoyo lingüístico y logístico a la delegación estadounidense durante el evento deportivo internacional.
+            </p>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Interpretación EN ↔ IT</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Logística Internacional</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Eventos Deportivos</span>
+          </div>
+        </article>
+
+        <!-- EXPERIENCIA 3 -->
+        <article data-category="marketing" class="exp-card reveal motion-card glass-dark rounded-[2rem] p-7 sm:p-9 hover:border-revolut-blue/50 transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-gray-200 border border-white/15">
+                Septiembre – Diciembre 2024
+              </span>
+              <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Turín, Italia</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white group-hover:text-revolut-blue transition-colors">
+              Prácticas Curriculares en Marketing y Gestión de Eventos
+            </h3>
+            <p class="text-sm font-semibold text-cyan-400 mt-1">
+              Mercato Centrale Torino
+            </p>
+
+            <p class="text-gray-300 text-base leading-relaxed mt-4">
+              Apoyo en actividades de comunicación en el sector de la restauración y asistencia en la coordinación de eventos.
+            </p>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Coordinación de Eventos</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Restauración</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Comunicación</span>
+          </div>
+        </article>
+
+        <!-- EXPERIENCIA 4 -->
+        <article data-category="turismo" class="exp-card reveal motion-card reveal-delay-1 glass-dark rounded-[2rem] p-7 sm:p-9 hover:border-revolut-blue/50 transition-all duration-300 group flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Veranos 2017 – Actualidad
+              </span>
+              <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Lago de Avigliana (Turín)</span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white group-hover:text-revolut-blue transition-colors">
+              Trabajo de Temporada en Negocio Familiar (Alquiler de Barcas e Hidropedales)
+            </h3>
+            <p class="text-sm font-semibold text-cyan-400 mt-1">
+              Lago de Avigliana (Turín)
+            </p>
+
+            <p class="text-gray-300 text-base leading-relaxed mt-4">
+              Atención a clientes y turistas, ofreciendo información y asistencia en varios idiomas; organización del servicio y control de pagos.
+            </p>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Atención al Turista</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Asistencia Multilingüe</span>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 text-gray-300">Control de Pagos</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 4: EDUCACIÓN & OTRAS EXPERIENCIAS (FONDO BLANCO / GRIS SUAVE)
+  ====================================================================== -->
+  <section id="educacion" class="animated-lines py-24 sm:py-32 bg-white">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- COLUMNA EDUCACIÓN (6 columnas) -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="reveal">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-revolut-blue">Formación Académica</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-revolut-dark mt-2">
+              Educación
+            </h2>
+          </div>
+
+          <!-- Máster en Dirección Turística -->
+          <div class="reveal motion-card reveal-delay-1 bg-revolut-light rounded-[2rem] p-7 sm:p-8 border border-black/[0.04] hover:shadow-revolut-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-revolut-blue text-white">En curso</span>
+              <span class="text-xs font-semibold text-gray-500">Jerez de la Frontera</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-revolut-dark">
+              Máster en Dirección Turística (En curso)
+            </h3>
+            <p class="text-sm font-semibold text-revolut-blue mt-1">
+              Universidad de Cádiz, Campus Jerez de la Frontera
+            </p>
+          </div>
+
+          <!-- Grado en Traducción e Interpretación -->
+          <div class="reveal motion-card reveal-delay-2 bg-revolut-light rounded-[2rem] p-7 sm:p-8 border border-black/[0.04] hover:shadow-revolut-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-revolut-dark text-white">Julio 2025</span>
+              <span class="text-xs font-semibold text-gray-500">Turín, Italia</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-revolut-dark">
+              Grado en Traducción e Interpretación, especializada en Marketing y Comunicación
+            </h3>
+            <p class="text-sm font-semibold text-revolut-blue mt-1">
+              SSML Unicollege Turín (Escuela de Mediadores Lingüísticos)
+            </p>
+            <p class="text-sm text-gray-600 mt-3">
+              Idiomas principales de especialización: <strong class="text-revolut-dark">inglés y francés</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- COLUMNA OTRAS EXPERIENCIAS Y MOVILIDAD (6 columnas) -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="reveal">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-revolut-indigo">Internacional & Voluntariado</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-revolut-dark mt-2">
+              Otras Experiencias
+            </h2>
+          </div>
+
+          <!-- Voluntariado en Hostal -->
+          <div class="reveal motion-card reveal-delay-1 bg-revolut-light rounded-[2rem] p-7 sm:p-8 border border-black/[0.04] hover:shadow-revolut-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Marzo – Abril 2026</span>
+              <span class="text-xs font-semibold text-gray-500">Santander, España</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-revolut-dark">
+              Voluntariado en Hostal — Hostel Santander
+            </h3>
+            <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+              Recepción y apoyo en las operaciones diarias del hostal (limpieza de zonas comunes y habitaciones).
+            </p>
+          </div>
+
+          <!-- Movilidad Erasmus + -->
+          <div class="reveal motion-card reveal-delay-2 bg-revolut-light rounded-[2rem] p-7 sm:p-8 border border-black/[0.04] hover:shadow-revolut-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-revolut-indigo">Enero – Junio 2024</span>
+              <span class="text-xs font-semibold text-gray-500">Murcia, España</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-revolut-dark">
+              Movilidad Erasmus + | Universidad Católica San Antonio de Murcia (UCAM)
+            </h3>
+            <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+              Semestre de estudios en idiomas (inglés, francés, español, alemán).
+            </p>
+          </div>
+
+          <!-- Simultaneous Interpreter -->
+          <div class="reveal motion-card reveal-delay-3 bg-revolut-light rounded-[2rem] p-7 sm:p-8 border border-black/[0.04] hover:shadow-revolut-card transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-gray-200 text-revolut-dark">Diciembre 2023</span>
+              <span class="text-xs font-semibold text-gray-500">Interpretación</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-revolut-dark">
+              Simultaneous Interpreter (English &lt;&gt; Italian)
+            </h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 5: CTA FINAL DE CONTACTO ESTILO REVOLUT (DARK BANNER)
+  ====================================================================== -->
+  <footer id="contacto" class="animated-lines py-16 sm:py-24 bg-revolut-light">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal bg-revolut-dark text-white rounded-[2.5rem] p-8 sm:p-14 lg:p-20 relative overflow-hidden shadow-2xl">
+        <!-- Decoración luminosa estilo Revolut -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-revolut-blue/30 rounded-full blur-3xl -mr-24 -mt-24 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-revolut-indigo/25 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-white/10 text-cyan-300 mb-6">
+            Disponible para oportunidades en Turismo y Hotelería
+          </span>
+
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+            Conectemos para impulsar la experiencia de tus huéspedes.
+          </h2>
+
+          <p class="text-gray-300 text-lg sm:text-xl mt-6 max-w-2xl leading-relaxed">
+            Ubicada en <strong class="text-white">Jerez de la Frontera (Cádiz)</strong> y disponible para incorporación o prácticas en el sector turístico y hotelero.
+          </p>
+
+          <!-- Botones de acción directa -->
+          <div class="flex flex-wrap items-center gap-4 mt-10 no-print">
+            <a href="mailto:emmaostorero2@gmail.com" class="btn-pill px-8 py-4 text-base font-bold text-revolut-dark bg-white hover:bg-gray-100 flex items-center gap-2.5 shadow-lg">
+              <svg class="w-5 h-5 text-revolut-blue" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span>emmaostorero2@gmail.com</span>
+            </a>
+
+            <a href="tel:+393347347153" class="btn-pill px-8 py-4 text-base font-bold text-white bg-revolut-blue hover:bg-revolut-blueHover flex items-center gap-2.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              </svg>
+              <span>+39 3347347153</span>
+            </a>
+
+            <button onclick="window.print()" class="btn-pill px-7 py-4 text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/15">
+              Imprimir / Guardar PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Pie de página inferior -->
+        <div class="relative z-10 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-gray-400">
+          <p>© <span id="current-year"></span> Emma Ostorero. Todos los derechos reservados.</p>
+          <p>Calle Molineros, 2 • Jerez de la Frontera (Cádiz)</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contenedor de notificaciones Toast (para copiado de teléfono/email) -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="animations.js" defer></script>
+</body>
+</html>
